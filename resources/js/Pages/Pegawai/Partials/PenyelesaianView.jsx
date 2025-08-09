@@ -9,7 +9,7 @@ const PenyelesaianRow = ({ kegiatan }) => {
     });
 
     const { data: statusData, setData: setStatusData, patch: patchStatus, processing: processingStatus, errors: statusErrors } = useForm({
-        status_akhir: kegiatan.status_akhir || 'Selesai',
+        status_akhir: kegiatan.status_akhir || 'selesai',
     });
 
     function handleBeritaAcaraSubmit(e) {
@@ -84,9 +84,9 @@ const PenyelesaianRow = ({ kegiatan }) => {
                         className="border-gray-300 rounded-md shadow-sm text-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 disabled:bg-gray-100"
                         disabled={!hasBeritaAcara}
                     >
-                        <option>Selesai</option>
-                        <option>Ditunda</option>
-                        <option>Dibatalkan</option>
+                        <option value="selesai">Selesai</option>
+                        <option value="ditunda">Ditunda</option>
+                        <option value="dibatalkan">Dibatalkan</option>
                     </select>
                     <button type="submit" disabled={!hasBeritaAcara || processingStatus} className="bg-green-500 text-white px-3 py-1.5 rounded text-xs hover:bg-green-600 disabled:bg-gray-400">
                         Simpan

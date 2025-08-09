@@ -82,7 +82,7 @@ export default function Show({ auth, kegiatan }) {
                                 <DetailRow 
                                     label="File SKTL Observasi" 
                                     isFile={true} 
-                                    fileUrl={data.sktl_url}
+                                    fileUrl={data.sktl_url ? `/storage/${data.sktl_url}` : null}
                                 />
                             </DetailSection>
 
@@ -106,7 +106,7 @@ export default function Show({ auth, kegiatan }) {
                                     <DetailRow 
                                         label="Dokumen Proposal" 
                                         isFile={true} 
-                                        fileUrl={data.proposal.dokumen_url}
+                                        fileUrl={data.proposal.dokumen_url ? `/storage/${data.proposal.dokumen_url}` : null}
                                     />
                                 </DetailSection>
                             ) : (
@@ -134,8 +134,8 @@ export default function Show({ auth, kegiatan }) {
                                             <p className="font-medium text-gray-600 mb-2">Foto-foto Observasi:</p>
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                                 {dokObservasi.fotos.map(foto => (
-                                                    <a key={foto.id} href={foto.file_path} target="_blank" rel="noopener noreferrer">
-                                                        <img src={foto.file_path} alt="Dokumentasi Observasi" className="rounded-lg shadow-md object-cover h-40 w-full"/>
+                                                    <a key={foto.id} href={`/storage/${foto.file_path}`} target="_blank" rel="noopener noreferrer">
+                                                        <img src={`/storage/${foto.file_path}`} alt="Dokumentasi Observasi" className="rounded-lg shadow-md object-cover h-40 w-full"/>
                                                     </a>
                                                 ))}
                                             </div>
@@ -172,13 +172,13 @@ export default function Show({ auth, kegiatan }) {
                                     <DetailRow 
                                         label="File SKTL Penyerahan" 
                                         isFile={true} 
-                                        fileUrl={data.sktl_penyerahan_path}
+                                        fileUrl={data.sktl_penyerahan_path ? `/storage/${data.sktl_penyerahan_path}` : null}
                                     />
                                     {data.kontrak && (
                                         <DetailRow 
                                             label="Kontrak Pihak Ketiga" 
                                             isFile={true} 
-                                            fileUrl={data.kontrak.file_path}
+                                            fileUrl={data.kontrak.dokumen_kontrak ? `/storage/${data.kontrak.dokumen_kontrak}` : null}
                                         />
                                     )}
                                     {dokPenyerahan.fotos?.length > 0 ? (
@@ -186,8 +186,8 @@ export default function Show({ auth, kegiatan }) {
                                             <p className="font-medium text-gray-600 mb-2">Foto-foto Penyerahan:</p>
                                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                                 {dokPenyerahan.fotos.map(foto => (
-                                                    <a key={foto.id} href={foto.file_path} target="_blank" rel="noopener noreferrer">
-                                                        <img src={foto.file_path} alt="Dokumentasi Penyerahan" className="rounded-lg shadow-md object-cover h-40 w-full"/>
+                                                    <a key={foto.id} href={`/storage/${foto.file_path}`} target="_blank" rel="noopener noreferrer">
+                                                        <img src={`/storage/${foto.file_path}`} alt="Dokumentasi Penyerahan" className="rounded-lg shadow-md object-cover h-40 w-full"/>
                                                     </a>
                                                 ))}
                                             </div>
@@ -224,7 +224,7 @@ export default function Show({ auth, kegiatan }) {
                                     <DetailRow 
                                         label="File Berita Acara" 
                                         isFile={true} 
-                                        fileUrl={beritaAcara.file_url}
+                                        fileUrl={beritaAcara.file_path ? `/storage/${beritaAcara.file_path}` : null}
                                     />
                                 </DetailSection>
                             ) : (

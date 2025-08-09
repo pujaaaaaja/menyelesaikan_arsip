@@ -63,16 +63,19 @@ Route::middleware('auth')->group(function () {
         Route::patch('/manajemen-penyerahan/{kegiatan}', [ManajemenPenyerahanController::class, 'update'])->name('manajemen.penyerahan.update');
     });
     
-    // --- Rute KHUSUS untuk Role: Pegawai ---
+// --- Rute KHUSUS untuk Role: Pegawai ---
     Route::middleware(['role:pegawai|admin'])->prefix('kegiatan-saya')->name('pegawai.kegiatan.')->group(function () {
         Route::get('/', [PegawaiController::class, 'myIndex'])->name('myIndex');
         Route::post('/{kegiatan}/konfirmasi-kehadiran', [PegawaiController::class, 'konfirmasiKehadiran'])->name('confirmKehadiran');
         Route::post('/{kegiatan}/observasi', [PegawaiController::class, 'storeObservasi'])->name('storeObservasi');
+        Route::post('/{kegiatan}/lanjut-tahap-berikutnya', [PegawaiController::class, 'lanjutTahapBerikutnya'])->name('lanjutTahapBerikutnya'); // ✅ ROUTE BARU
         Route::post('/{kegiatan}/penyerahan', [PegawaiController::class, 'storePenyerahan'])->name('storePenyerahan');
         //Route::post('/{kegiatan}/selesaikan', [PegawaiController::class, 'selesaikanKegiatan'])->name('selesaikan');
         Route::post('/{kegiatan}/berita-acara', [PegawaiController::class, 'storeBeritaAcara'])->name('storeBeritaAcara');
         Route::patch('/{kegiatan}/status-akhir', [PegawaiController::class, 'updateStatusAkhir'])->name('updateStatus');
         Route::post('/{kegiatan}/upload-pihak-ketiga', [PegawaiController::class, 'uploadPihakKetiga'])->name('uploadPihakKetiga');
+        Route::post('/{kegiatan}/kebutuhan', [PegawaiController::class, 'storeKebutuhan'])->name('storeKebutuhan');
+        Route::post('/{kegiatan}/kontrak', [PegawaiController::class, 'storeKontrak'])->name('storeKontrak');
     });
 
     // --- Rute KHUSUS Admin ---
